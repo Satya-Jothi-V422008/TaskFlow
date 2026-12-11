@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projects | TaskFlow</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>✓</span>
+            TaskFlow
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="index.html" class="nav-link">
+                Dashboard
+            </a>
+
+            <a href="tasks.html" class="nav-link">
+                My Tasks
+            </a>
+
+            <a href="projects.html" class="nav-link active">
+                Projects
+            </a>
+
+            <a href="calendar.html" class="nav-link">
+                Calendar
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                Settings
+            </a>
+
+            <a href="help.html" class="nav-link">
+                Help Center
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button id="logoutButton" class="logout-btn">
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="page-content">
+
+        <!-- PAGE HEADER -->
+
+        <header class="page-header">
+
+            <div>
+                <h1>My Projects</h1>
+                <p>Plan, organize, and track your project progress.</p>
+            </div>
+
+            <button id="addProjectButton" class="page-button">
+                + Create Project
+            </button>
+
+        </header>
+
+
+        <!-- SEARCH AND FILTERS -->
+
+        <section class="page-toolbar">
+
+            <input
+                type="search"
+                id="projectSearch"
+                class="page-search"
+                placeholder="Search projects..."
+            >
+
+            <select id="projectStatusFilter" class="page-select">
+
+                <option value="all">All Projects</option>
+                <option value="Active">Active</option>
+                <option value="Completed">Completed</option>
+                <option value="On Hold">On Hold</option>
+
+            </select>
+
+        </section>
+
+
+        <!-- PROJECT CARDS -->
+
+        <section id="projectGrid" class="project-grid">
+
+            <div class="project-card">
+
+                <h3>Loading Projects...</h3>
+
+                <p>Your projects will appear here.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADD / EDIT PROJECT MODAL -->
+
+        <div id="projectModal" class="modal">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2 id="projectModalTitle">Create Project</h2>
+
+                    <button
+                        type="button"
+                        id="closeProjectModal"
+                    >
+                        &times;
+                    </button>
+
+                </div>
+
+
+                <form id="projectForm">
+
+                    <input type="hidden" id="projectId">
+
+
+                    <!-- PROJECT NAME -->
+
+                    <div class="form-group">
+
+                        <label for="projectName">Project Name</label>
+
+                        <input
+                            type="text"
+                            id="projectName"
+                            placeholder="Enter project name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="form-group">
+
+                        <label for="projectDescription">Description</label>
+
+                        <textarea
+                            id="projectDescription"
+                            placeholder="Describe your project"
+                            rows="4"
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- STATUS -->
+
+                    <div class="form-group">
+
+                        <label for="projectStatus">Project Status</label>
+
+                        <select id="projectStatus" required>
+
+                            <option value="Active">Active</option>
+                            <option value="Completed">Completed</option>
+                            <option value="On Hold">On Hold</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- PROGRESS -->
+
+                    <div class="form-group">
+
+                        <label for="projectProgress">Progress (%)</label>
+
+                        <input
+                            type="number"
+                            id="projectProgress"
+                            min="0"
+                            max="100"
+                            value="0"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- ACTION BUTTONS -->
+
+                    <div class="modal-actions">
+
+                        <button
+                            type="button"
+                            id="cancelProjectButton"
+                            class="page-button-secondary"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="page-button"
+                        >
+                            Save Project
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/projects.js"></script>
+
+</body>
+
+</html>

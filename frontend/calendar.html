@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calendar | TaskFlow</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>✓</span>
+            TaskFlow
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="index.html" class="nav-link">
+                Dashboard
+            </a>
+
+            <a href="tasks.html" class="nav-link">
+                My Tasks
+            </a>
+
+            <a href="projects.html" class="nav-link">
+                Projects
+            </a>
+
+            <a href="calendar.html" class="nav-link active">
+                Calendar
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                Settings
+            </a>
+
+            <a href="help.html" class="nav-link">
+                Help Center
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button id="logoutButton" class="logout-btn">
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="page-content">
+
+        <!-- HEADER -->
+
+        <header class="page-header">
+
+            <div>
+                <h1>Calendar</h1>
+                <p>Keep track of your tasks and upcoming deadlines.</p>
+            </div>
+
+            <button id="todayButton" class="page-button-secondary">
+                Today
+            </button>
+
+        </header>
+
+
+        <!-- CALENDAR -->
+
+        <section class="calendar-card">
+
+            <div class="calendar-header">
+
+                <h2 id="calendarMonth">December 2026</h2>
+
+                <div class="calendar-navigation">
+
+                    <button
+                        type="button"
+                        id="previousMonth"
+                        aria-label="Previous month"
+                    >
+                        &#10094;
+                    </button>
+
+                    <button
+                        type="button"
+                        id="nextMonth"
+                        aria-label="Next month"
+                    >
+                        &#10095;
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- WEEKDAY HEADINGS -->
+
+            <div class="calendar-grid">
+
+                <div class="calendar-day-name">Sun</div>
+                <div class="calendar-day-name">Mon</div>
+                <div class="calendar-day-name">Tue</div>
+                <div class="calendar-day-name">Wed</div>
+                <div class="calendar-day-name">Thu</div>
+                <div class="calendar-day-name">Fri</div>
+                <div class="calendar-day-name">Sat</div>
+
+            </div>
+
+
+            <!-- CALENDAR DATES -->
+
+            <div
+                id="calendarDates"
+                class="calendar-grid"
+            >
+
+                <div class="page-empty">
+                    <p>Calendar will load here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- UPCOMING TASKS -->
+
+        <section class="page-card" style="margin-top: 25px;">
+
+            <h2>Upcoming Tasks</h2>
+
+            <div class="page-table-wrapper">
+
+                <table class="page-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Task Name</th>
+                            <th>Due Date</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="upcomingTasksBody">
+
+                        <tr>
+                            <td colspan="4">
+                                Loading upcoming tasks...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/calendar.js"></script>
+
+</body>
+
+</html>

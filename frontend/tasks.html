@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Tasks | TaskFlow</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>✓</span>
+            TaskFlow
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="index.html" class="nav-link">
+                Dashboard
+            </a>
+
+            <a href="tasks.html" class="nav-link active">
+                My Tasks
+            </a>
+
+            <a href="projects.html" class="nav-link">
+                Projects
+            </a>
+
+            <a href="calendar.html" class="nav-link">
+                Calendar
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                Settings
+            </a>
+
+            <a href="help.html" class="nav-link">
+                Help Center
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button id="logoutButton" class="logout-btn">
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="page-content">
+
+        <!-- HEADER -->
+
+        <header class="page-header">
+
+            <div>
+                <h1>My Tasks</h1>
+                <p>Organize and manage all your tasks in one place.</p>
+            </div>
+
+            <button class="page-button" id="addTaskButton">
+                + Add New Task
+            </button>
+
+        </header>
+
+
+        <!-- SEARCH AND FILTERS -->
+
+        <section class="page-toolbar">
+
+            <input
+                type="search"
+                id="taskSearch"
+                class="page-search"
+                placeholder="Search tasks..."
+            >
+
+            <select id="statusFilter" class="page-select">
+
+                <option value="all">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+
+            </select>
+
+            <select id="priorityFilter" class="page-select">
+
+                <option value="all">All Priorities</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+
+            </select>
+
+        </section>
+
+
+        <!-- TASK TABLE -->
+
+        <section class="page-card">
+
+            <h2>All Tasks</h2>
+
+            <div class="page-table-wrapper">
+
+                <table class="page-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Task Name</th>
+                            <th>Priority</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tasksTableBody">
+
+                        <tr>
+                            <td colspan="5">
+                                Loading tasks...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADD / EDIT TASK MODAL -->
+
+        <div id="taskModal" class="modal">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2 id="taskModalTitle">Add New Task</h2>
+
+                    <button id="closeTaskModal" type="button">
+                        &times;
+                    </button>
+
+                </div>
+
+
+                <form id="taskForm">
+
+                    <input type="hidden" id="taskId">
+
+                    <div class="form-group">
+
+                        <label for="taskName">Task Name</label>
+
+                        <input
+                            type="text"
+                            id="taskName"
+                            placeholder="Enter task name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="taskPriority">Priority</label>
+
+                        <select id="taskPriority" required>
+
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="taskDueDate">Due Date</label>
+
+                        <input
+                            type="date"
+                            id="taskDueDate"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="taskStatus">Status</label>
+
+                        <select id="taskStatus" required>
+
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="modal-actions">
+
+                        <button
+                            type="button"
+                            id="cancelTaskButton"
+                            class="page-button-secondary"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="page-button"
+                        >
+                            Save Task
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/tasks.js"></script>
+
+</body>
+
+</html>

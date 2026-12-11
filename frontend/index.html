@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">✓</span>
+            <span>TaskFlow</span>
+        </div>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <a href="index.html" class="nav-link active">▦ <span>Dashboard</span></a>
+            <a href="tasks.html" class="nav-link">☷ <span>My Tasks</span></a>
+            <a href="projects.html" class="nav-link">▤ <span>Projects</span></a>
+            <a href="calendar.html" class="nav-link">▦ <span>Calendar</span></a>
+        </nav>
+
+        <p class="menu-title">PREFERENCES</p>
+
+        <nav>
+            <a href="settings.html" class="nav-link">⚙ <span>Settings</span></a>
+            <a href="help.html" class="nav-link">ⓘ <span>Help Center</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">SJ</div>
+                <div>
+                    <h4>Satya Jothi</h4>
+                    <p>Personal Workspace</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome back! Here's your productivity overview.</p>
+            </div>
+
+            <div class="top-actions">
+                <button class="icon-btn" aria-label="Notifications">♧</button>
+                <div class="avatar small">SJ</div>
+            </div>
+        </header>
+
+        <section class="overview">
+            <div class="section-heading">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Track your tasks and progress.</p>
+                </div>
+                <button class="primary-btn" id="openTaskForm">+ Add New Task</button>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Tasks</span>
+                        <span class="stat-icon blue">▤</span>
+                    </div>
+                    <h1 id="totalTasks">12</h1>
+                    <p>All your tasks</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Completed</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+                    <h1 id="completedTasks">05</h1>
+                    <p>Successfully finished</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>In Progress</span>
+                        <span class="stat-icon orange">◷</span>
+                    </div>
+                    <h1 id="progressTasks">04</h1>
+                    <p>Currently working on</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Pending</span>
+                        <span class="stat-icon purple">◉</span>
+                    </div>
+                    <h1 id="pendingTasks">03</h1>
+                    <p>Waiting to be started</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOWER DASHBOARD -->
+        <section class="dashboard-grid">
+
+            <!-- TASK LIST -->
+            <div class="panel tasks-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Recent Tasks</h2>
+                        <p>Manage and track your daily activities.</p>
+                    </div>
+                    <a href="tasks.html" class="view-all">View all →</a>
+                </div>
+
+                <div class="filters">
+                    <input type="text" id="searchInput" placeholder="Search tasks...">
+                    <select id="statusFilter">
+                        <option value="All">All Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Task Name</th>
+                                <th>Priority</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="taskTable">
+                            <!-- Tasks loaded using JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PROGRESS -->
+            <div class="panel progress-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Task Progress</h2>
+                        <p>Your overall productivity.</p>
+                    </div>
+                </div>
+
+                <div class="progress-circle" id="progressCircle">
+                    <div class="circle-inner">
+                        <h1 id="progressPercentage">42%</h1>
+                        <p>Completed</p>
+                    </div>
+                </div>
+
+                <div class="progress-details">
+                    <div><span class="dot completed-dot"></span> Completed <strong id="progressCompleted">5</strong></div>
+                    <div><span class="dot working-dot"></span> In Progress <strong id="progressWorking">4</strong></div>
+                    <div><span class="dot pending-dot"></span> Pending <strong id="progressPending">3</strong></div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TASK FORM -->
+        <div class="modal" id="taskModal">
+            <div class="modal-content">
+                <div class="modal-heading">
+                    <h2>Create New Task</h2>
+                    <button id="closeTaskForm" class="close-btn">×</button>
+                </div>
+
+                <form id="taskForm">
+                    <label>Task Name</label>
+                    <input type="text" id="newTaskName" placeholder="Enter task name" required>
+
+                    <label>Priority</label>
+                    <select id="newTaskPriority">
+                        <option>Low</option>
+                        <option selected>Medium</option>
+                        <option>High</option>
+                    </select>
+
+                    <label>Due Date</label>
+                    <input type="date" id="newTaskDate" required>
+
+                    <label>Status</label>
+                    <select id="newTaskStatus">
+                        <option>Pending</option>
+                        <option>In Progress</option>
+                        <option>Completed</option>
+                    </select>
+
+                    <button type="submit" class="primary-btn submit-btn">Create Task</button>
+                </form>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | TaskFlow</title>
+
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-container">
+
+        <!-- LEFT BRANDING SECTION -->
+
+        <div class="auth-side-panel">
+
+            <div class="auth-brand">
+                <div class="auth-brand-icon">✓</div>
+                <span>TaskFlow</span>
+            </div>
+
+            <div class="auth-side-content">
+
+                <h1>Start your journey!</h1>
+
+                <p>
+                    Create your TaskFlow account and take control
+                    of your daily tasks, projects, deadlines,
+                    and productivity.
+                </p>
+
+            </div>
+
+            <div class="auth-side-footer">
+                © 2026 TaskFlow. All rights reserved.
+            </div>
+
+        </div>
+
+
+        <!-- REGISTRATION FORM SECTION -->
+
+        <div class="auth-form-section">
+
+            <div class="auth-heading">
+
+                <h2>Create Account</h2>
+
+                <p>
+                    Fill in your details to get started.
+                </p>
+
+            </div>
+
+
+            <form id="registerForm" class="auth-form">
+
+                <!-- ERROR MESSAGE -->
+
+                <div id="authError" class="auth-error"></div>
+
+                <!-- SUCCESS MESSAGE -->
+
+                <div id="authSuccess" class="auth-success"></div>
+
+
+                <!-- FULL NAME -->
+
+                <div class="auth-form-group">
+
+                    <label for="name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        class="auth-input"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="auth-form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        class="auth-input"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="auth-form-group">
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        class="auth-input"
+                        placeholder="Create a password (minimum 8 characters)"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="auth-form-group">
+
+                    <label for="confirmPassword">Confirm Password</label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        class="auth-input"
+                        placeholder="Re-enter your password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- REGISTER BUTTON -->
+
+                <button
+                    type="submit"
+                    id="registerButton"
+                    class="auth-button"
+                >
+                    Create Account
+                </button>
+
+            </form>
+
+
+            <!-- LOGIN LINK -->
+
+            <div class="auth-footer">
+
+                Already have an account?
+
+                <a href="login.html" class="auth-link">
+                    Sign in
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT FILES -->
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+
+</html>

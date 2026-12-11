@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | TaskFlow</title>
+
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-container">
+
+        <!-- LEFT BRANDING SECTION -->
+
+        <div class="auth-side-panel">
+
+            <div class="auth-brand">
+                <div class="auth-brand-icon">✓</div>
+                <span>TaskFlow</span>
+            </div>
+
+            <div class="auth-side-content">
+
+                <h1>Welcome back!</h1>
+
+                <p>
+                    Stay organized, manage your tasks,
+                    track your progress, and achieve
+                    your goals with TaskFlow.
+                </p>
+
+            </div>
+
+            <div class="auth-side-footer">
+                © 2026 TaskFlow. All rights reserved.
+            </div>
+
+        </div>
+
+
+        <!-- LOGIN FORM SECTION -->
+
+        <div class="auth-form-section">
+
+            <div class="auth-heading">
+
+                <h2>Sign in</h2>
+
+                <p>
+                    Enter your account details to continue.
+                </p>
+
+            </div>
+
+
+            <form id="loginForm" class="auth-form">
+
+                <!-- ERROR MESSAGE -->
+
+                <div id="authError" class="auth-error"></div>
+
+                <!-- SUCCESS MESSAGE -->
+
+                <div id="authSuccess" class="auth-success"></div>
+
+
+                <!-- EMAIL -->
+
+                <div class="auth-form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        class="auth-input"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="auth-form-group">
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        class="auth-input"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- REMEMBER ME -->
+
+                <div class="auth-options">
+
+                    <label>
+                        <input type="checkbox" id="rememberMe">
+                        Remember me
+                    </label>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    id="loginButton"
+                    class="auth-button"
+                >
+                    Login
+                </button>
+
+            </form>
+
+
+            <!-- REGISTER LINK -->
+
+            <div class="auth-footer">
+
+                Don't have an account?
+
+                <a href="register.html" class="auth-link">
+                    Create an account
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT FILES -->
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+
+</html>

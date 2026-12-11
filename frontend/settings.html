@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | TaskFlow</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>✓</span>
+            TaskFlow
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="index.html" class="nav-link">
+                Dashboard
+            </a>
+
+            <a href="tasks.html" class="nav-link">
+                My Tasks
+            </a>
+
+            <a href="projects.html" class="nav-link">
+                Projects
+            </a>
+
+            <a href="calendar.html" class="nav-link">
+                Calendar
+            </a>
+
+            <a href="settings.html" class="nav-link active">
+                Settings
+            </a>
+
+            <a href="help.html" class="nav-link">
+                Help Center
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button id="logoutButton" class="logout-btn">
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="page-content">
+
+        <!-- HEADER -->
+
+        <header class="page-header">
+
+            <div>
+                <h1>Settings</h1>
+                <p>Manage your profile and account preferences.</p>
+            </div>
+
+        </header>
+
+
+        <!-- PROFILE SETTINGS -->
+
+        <section class="settings-section">
+
+            <h2>Profile Information</h2>
+
+            <form id="profileForm" class="settings-form">
+
+                <div class="settings-form-group">
+
+                    <label for="profileName">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="profileName"
+                        class="page-input"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="settings-form-group">
+
+                    <label for="profileEmail">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="profileEmail"
+                        class="page-input"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <button type="submit" class="page-button">
+                        Save Profile
+                    </button>
+
+                </div>
+
+                <p id="profileMessage"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- CHANGE PASSWORD -->
+
+        <section class="settings-section">
+
+            <h2>Change Password</h2>
+
+            <form id="passwordForm" class="settings-form">
+
+                <div class="settings-form-group">
+
+                    <label for="currentPassword">
+                        Current Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="currentPassword"
+                        class="page-input"
+                        placeholder="Enter current password"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="settings-form-group">
+
+                    <label for="newPassword">
+                        New Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="newPassword"
+                        class="page-input"
+                        placeholder="Enter new password"
+                        minlength="8"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="settings-form-group">
+
+                    <label for="confirmNewPassword">
+                        Confirm New Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmNewPassword"
+                        class="page-input"
+                        placeholder="Confirm new password"
+                        required
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <button type="submit" class="page-button">
+                        Update Password
+                    </button>
+
+                </div>
+
+                <p id="passwordMessage"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- ACCOUNT SETTINGS -->
+
+        <section class="settings-section">
+
+            <h2>Account</h2>
+
+            <p style="color: #8792a2; font-size: 14px; margin-bottom: 18px;">
+                Sign out of your TaskFlow account on this device.
+            </p>
+
+            <button
+                type="button"
+                id="logoutButtonSettings"
+                class="page-button-secondary"
+            >
+                Logout
+            </button>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/settings.js"></script>
+
+</body>
+
+</html>
